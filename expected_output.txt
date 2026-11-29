@@ -1,0 +1,15 @@
+Default constructor: x=1, y=1, kind=horizontal, size=1, visible=true
+Parameter constructor: x=10, y=5, kind=vertical, size=3, visible=false
+Copy constructor: x=10, y=5, kind=vertical, size=3, visible=false
+Live objects in scope: 3
+Copy independence and failed constructor: PASS
+Destructor self-check: PASS; 3 scope objects destroyed
+State, visibility, bounds and atomic movement checks: PASS
+Enter x y H/V size visible(0/1): 
+Read: x=10, y=5, kind=horizontal, size=3, visible=true
+Moved by (2,3): x=12, y=8, kind=horizontal, size=3, visible=true
+Changed kind and size: x=12, y=8, kind=vertical, size=5, visible=true
+Hidden: x=12, y=8, kind=vertical, size=5, visible=false
+Restored: x=12, y=8, kind=vertical, size=5, visible=true
+Expected error: Size must be 1..15
+Self-checks: PASS

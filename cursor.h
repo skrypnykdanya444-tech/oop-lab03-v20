@@ -1,0 +1,34 @@
+#pragma once
+#include <string>
+
+enum class CursorKind { Horizontal, Vertical };
+class Cursor {
+    int x_ = 1, y_ = 1, size_ = 1;
+    CursorKind kind_ = CursorKind::Horizontal;
+    bool visible_ = true;
+    static int live_;
+public:
+    Cursor() noexcept;
+    Cursor(int x, int y, CursorKind kind, int size, bool visible = true);
+    Cursor(const Cursor& other) noexcept;
+    Cursor& operator=(const Cursor&) = default;
+    ~Cursor() noexcept;
+    static int Live() noexcept;
+    void Init(int x, int y, CursorKind kind, int size, bool visible = true);
+    void Read();
+    void Display() const;
+    std::string toString() const;
+    void ChangeX(int x);
+    void ChangeY(int y);
+    void ChangeKind(CursorKind kind);
+    void ChangeSize(int size);
+    void MoveBy(int dx, int dy);
+    void Hide();
+    void Restore();
+    bool equal(const Cursor& other) const;
+    int x() const { return x_; }
+    int y() const { return y_; }
+    CursorKind kind() const { return kind_; }
+    int size() const { return size_; }
+    bool visible() const { return visible_; }
+};
